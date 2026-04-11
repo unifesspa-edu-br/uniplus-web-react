@@ -13,7 +13,7 @@ export function ConfirmacaoDialog({
   onCancel,
 }: ConfirmacaoDialogProps) {
   const footer = (
-    <div className="flex justify-end gap-3">
+    <div className="flex justify-end gap-[12px]">
       <Button
         label="Cancelar"
         onClick={onCancel}
@@ -36,9 +36,8 @@ export function ConfirmacaoDialog({
       modal
       closable
       closeOnEscape
-      aria-label="Confirmar inscrição"
     >
-      <p className="text-sm text-text-primary">
+      <p className="text-[14px] text-gray-60 m-0">
         Tem certeza que deseja enviar sua inscrição? Após confirmar, os dados serão registrados.
       </p>
     </Dialog>

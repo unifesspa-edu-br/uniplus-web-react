@@ -8,7 +8,7 @@ export const govbrPassThrough: PrimeReactPTOptions = {
   button: {
     root: {
       className:
-        'inline-flex items-center justify-center rounded-full px-6 h-10 font-semibold text-[length:var(--font-size-scale-up-01)] transition-colors cursor-pointer focus-govbr bg-primary text-white hover:bg-primary-hover active:bg-primary-active disabled:opacity-50 disabled:cursor-not-allowed',
+        'inline-flex items-center justify-center h-10 px-[24px] rounded-[100px] text-[16.8px] font-semibold transition-colors cursor-pointer focus-govbr bg-primary text-white hover:bg-primary-hover active:brightness-90 disabled:opacity-50 disabled:cursor-not-allowed',
     },
     label: {
       className: 'font-semibold',
@@ -21,27 +21,27 @@ export const govbrPassThrough: PrimeReactPTOptions = {
   inputtext: {
     root: {
       className:
-        'w-full border border-border rounded px-3 py-2 text-text-primary bg-surface transition-colors focus-govbr placeholder:text-text-disabled aria-[invalid=true]:border-danger',
+        'w-full px-[12px] py-[8px] border border-gray-20 rounded-[4px] font-[family-name:var(--font-family-base)] text-[14px] text-gray-80 bg-surface transition-colors focus:border-primary focus:outline-none placeholder:text-gray-40 aria-[invalid=true]:border-danger',
     },
   },
 
   dropdown: {
     root: {
       className:
-        'w-full border border-border rounded bg-surface transition-colors focus-within:outline-[length:var(--focus-width)] focus-within:outline-[style:var(--focus-style)] focus-within:outline-focus focus-within:outline-offset-[length:var(--focus-offset)]',
+        'w-full border border-gray-20 rounded-[4px] bg-surface transition-colors focus-within:border-primary focus-within:outline-none',
     },
     input: {
-      className: 'px-3 py-2 text-text-primary w-full',
+      className: 'px-[12px] py-[8px] text-[14px] text-gray-80 w-full',
     },
     trigger: {
-      className: 'flex items-center justify-center w-10 text-text-secondary',
+      className: 'flex items-center justify-center w-10 text-gray-60',
     },
     panel: {
-      className: 'bg-surface border border-border rounded shadow-md mt-1 z-50',
+      className: 'bg-surface border border-gray-20 rounded-[4px] shadow-md mt-1 z-50',
     },
     item: {
       className:
-        'px-3 py-2 cursor-pointer transition-colors hover:bg-surface-alt aria-selected:bg-primary aria-selected:text-white focus-govbr',
+        'px-[12px] py-[8px] cursor-pointer transition-colors hover:bg-primary-lightest aria-selected:bg-primary aria-selected:text-white focus-govbr text-[14px] text-gray-80',
     },
     list: {
       className: 'list-none m-0 p-0',
@@ -57,7 +57,7 @@ export const govbrPassThrough: PrimeReactPTOptions = {
     },
     input: {
       className:
-        'w-5 h-5 border-2 border-border-strong rounded-full appearance-none cursor-pointer transition-colors checked:bg-primary checked:border-primary focus-govbr',
+        'w-5 h-5 border-2 border-gray-20 rounded-full appearance-none cursor-pointer transition-colors checked:bg-primary checked:border-primary focus-govbr',
     },
     icon: {
       className: 'hidden',
@@ -70,7 +70,7 @@ export const govbrPassThrough: PrimeReactPTOptions = {
     },
     input: {
       className:
-        'w-5 h-5 border-2 border-border-strong rounded appearance-none cursor-pointer transition-colors checked:bg-primary checked:border-primary focus-govbr',
+        'w-5 h-5 border-2 border-gray-20 rounded appearance-none cursor-pointer transition-colors checked:bg-primary checked:border-primary focus-govbr',
     },
     icon: {
       className: 'hidden',
@@ -79,27 +79,27 @@ export const govbrPassThrough: PrimeReactPTOptions = {
 
   dialog: {
     root: {
-      className: 'bg-surface rounded-lg shadow-lg max-w-lg w-full max-h-[80vh] overflow-y-auto',
+      className:
+        'bg-white rounded-[8px] shadow-lg max-w-[480px] w-[90vw] border border-gray-20',
     },
     mask: {
-      className: 'fixed inset-0 bg-black/50 z-50 flex items-center justify-center',
+      className: 'fixed inset-0 bg-black/50 z-40 flex items-center justify-center',
     },
     header: {
-      className:
-        'flex items-center justify-between px-6 py-4 border-b border-border',
+      className: 'flex items-center justify-between px-[24px] pt-[24px] pb-[8px]',
     },
     headerTitle: {
-      className: 'text-lg font-semibold text-text-primary',
+      className: 'text-[20px] font-bold text-gray-80',
     },
     content: {
-      className: 'px-6 py-4',
+      className: 'px-[24px] pb-[16px] text-[14px] text-gray-60',
     },
     footer: {
-      className: 'flex justify-end gap-3 px-6 py-4 border-t border-border',
+      className: 'flex justify-end gap-[12px] px-[24px] pb-[24px]',
     },
     closeButton: {
       className:
-        'w-8 h-8 flex items-center justify-center rounded-full transition-colors hover:bg-surface-alt focus-govbr',
+        'w-8 h-8 flex items-center justify-center rounded-full transition-colors hover:bg-gray-2 focus-govbr',
     },
   },
 
@@ -108,8 +108,7 @@ export const govbrPassThrough: PrimeReactPTOptions = {
       className: 'w-full',
     },
     nav: {
-      className:
-        'flex list-none m-0 p-0 border-b-2 border-border',
+      className: 'flex list-none m-0 p-0 border-b border-gray-10',
     },
     inkbar: {
       className: 'hidden',
@@ -130,23 +129,23 @@ export const govbrPassThrough: PrimeReactPTOptions = {
       className: 'w-full',
     },
     table: {
-      className: 'w-full border-collapse',
+      className: 'w-full border-collapse border border-gray-10',
     },
     thead: {
-      className: 'bg-surface-alt',
+      className: '',
     },
     headerRow: {
       className: '',
     },
     headerCell: {
       className:
-        'px-4 py-3 text-left text-sm font-semibold text-text-primary border-b-2 border-border',
+        'px-[16px] py-[12px] text-left text-[12.8px] font-semibold text-white bg-primary',
     },
     bodyRow: {
-      className: 'border-b border-border hover:bg-surface-alt transition-colors',
+      className: 'even:bg-gray-2 hover:bg-primary-lightest border-t border-gray-10 transition-colors',
     },
     bodyCell: {
-      className: 'px-4 py-3 text-sm text-text-primary',
+      className: 'px-[16px] py-[12px] text-[12.8px] text-gray-80',
     },
   },
 
@@ -158,7 +157,7 @@ export const govbrPassThrough: PrimeReactPTOptions = {
       className: 'shrink-0',
     },
     text: {
-      className: 'text-sm',
+      className: 'text-[12.8px]',
     },
   },
 };

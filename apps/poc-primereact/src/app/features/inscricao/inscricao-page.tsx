@@ -36,14 +36,16 @@ export function InscricaoPage() {
   if (submitStatus === 'error') {
     return (
       <div className="space-y-6">
-        <div className="flex items-center gap-3 px-5 py-4 rounded-lg border border-danger bg-danger/10" role="alert" aria-live="assertive">
-          <svg aria-hidden="true" className="w-6 h-6 shrink-0 text-danger" viewBox="0 0 20 20" fill="currentColor">
-            <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
+        <div className="govbr-message-error flex items-center gap-3 px-[20px] py-[16px] rounded" role="alert" aria-live="assertive">
+          <svg aria-hidden="true" className="w-6 h-6 shrink-0 text-danger" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
           </svg>
           <div>
-            <p className="text-base font-semibold text-danger m-0">Formulário incompleto</p>
-            <p className="text-sm text-text-secondary m-0 mt-1">
-              Preencha todos os campos obrigatórios antes de enviar.
+            <p className="font-semibold text-[12.8px] text-gray-80 m-0">Formulário incompleto</p>
+            <p className="text-[12.8px] text-gray-60 m-0 mt-1">
+              Preencha todos os campos obrigatórios antes de enviar a inscrição.
             </p>
           </div>
         </div>
@@ -55,13 +57,13 @@ export function InscricaoPage() {
   if (submitStatus === 'success') {
     return (
       <div className="space-y-6">
-        <div className="flex items-center gap-3 px-5 py-4 rounded-lg border border-success bg-success/10" role="status" aria-live="polite">
-          <svg aria-hidden="true" className="w-6 h-6 shrink-0 text-success" viewBox="0 0 20 20" fill="currentColor">
-            <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+        <div className="govbr-message-success flex items-center gap-3 px-[20px] py-[16px] rounded" role="status" aria-live="polite">
+          <svg aria-hidden="true" className="w-6 h-6 shrink-0 text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M20 6L9 17l-5-5" />
           </svg>
           <div>
-            <p className="text-base font-semibold text-success m-0">Inscrição enviada com sucesso!</p>
-            <p className="text-sm text-text-secondary m-0 mt-1">
+            <p className="font-semibold text-[12.8px] text-gray-80 m-0">Inscrição enviada com sucesso!</p>
+            <p className="text-[12.8px] text-gray-60 m-0 mt-1">
               Acompanhe o resultado no e-mail de confirmação enviado.
             </p>
           </div>
@@ -94,10 +96,10 @@ export function InscricaoPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold text-text-primary m-0">
+        <h1 className="text-[32px] font-bold text-gray-80 m-0">
           Inscrição — Processo Seletivo 2026
         </h1>
-        <p className="text-sm text-text-secondary mt-2 m-0">
+        <p className="text-[12.8px] text-gray-60 mt-2 m-0">
           Preencha seus dados, selecione a modalidade de concorrência e revise antes de enviar.
         </p>
       </div>

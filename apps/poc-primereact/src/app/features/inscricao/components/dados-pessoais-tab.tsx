@@ -28,7 +28,7 @@ export function DadosPessoaisTab({ form }: DadosPessoaisTabProps) {
     <div className="space-y-6" role="tabpanel" aria-label="Dados Pessoais">
       {/* Nome completo — full width */}
       <div className="flex flex-col gap-1">
-        <label htmlFor="nomeCompleto" className="text-sm font-semibold text-text-primary">
+        <label htmlFor="nomeCompleto" className="text-[12.8px] font-semibold text-gray-80">
           Nome completo <span className="text-danger">*</span>
         </label>
         <InputText
@@ -40,16 +40,16 @@ export function DadosPessoaisTab({ form }: DadosPessoaisTabProps) {
           aria-required="true"
         />
         {errors.nomeCompleto && (
-          <span id="nome-error" role="alert" className="text-sm text-danger">
+          <span id="nome-error" role="alert" className="text-[11.2px] text-danger">
             {errors.nomeCompleto.message}
           </span>
         )}
       </div>
 
       {/* CPF + E-mail — grid 2 colunas */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-[24px]">
         <div className="flex flex-col gap-1">
-          <label htmlFor="cpf" className="text-sm font-semibold text-text-primary">
+          <label htmlFor="cpf" className="text-[12.8px] font-semibold text-gray-80">
             CPF <span className="text-danger">*</span>
           </label>
           <InputText
@@ -66,14 +66,14 @@ export function DadosPessoaisTab({ form }: DadosPessoaisTabProps) {
             maxLength={14}
           />
           {errors.cpf && (
-            <span id="cpf-error" role="alert" className="text-sm text-danger">
+            <span id="cpf-error" role="alert" className="text-[11.2px] text-danger">
               {errors.cpf.message}
             </span>
           )}
         </div>
 
         <div className="flex flex-col gap-1">
-          <label htmlFor="email" className="text-sm font-semibold text-text-primary">
+          <label htmlFor="email" className="text-[12.8px] font-semibold text-gray-80">
             E-mail <span className="text-danger">*</span>
           </label>
           <InputText
@@ -86,7 +86,7 @@ export function DadosPessoaisTab({ form }: DadosPessoaisTabProps) {
             aria-required="true"
           />
           {errors.email && (
-            <span id="email-error" role="alert" className="text-sm text-danger">
+            <span id="email-error" role="alert" className="text-[11.2px] text-danger">
               {errors.email.message}
             </span>
           )}
@@ -94,9 +94,9 @@ export function DadosPessoaisTab({ form }: DadosPessoaisTabProps) {
       </div>
 
       {/* Curso pretendido + Cidade — grid 2 colunas */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-[24px]">
         <div className="flex flex-col gap-1">
-          <label htmlFor="cursoPretendido" className="text-sm font-semibold text-text-primary">
+          <label htmlFor="cursoPretendido" className="text-[12.8px] font-semibold text-gray-80">
             Curso pretendido <span className="text-danger">*</span>
           </label>
           <Dropdown
@@ -110,14 +110,14 @@ export function DadosPessoaisTab({ form }: DadosPessoaisTabProps) {
             aria-label="Curso pretendido"
           />
           {errors.cursoPretendido && (
-            <span id="curso-error" role="alert" className="text-sm text-danger">
+            <span id="curso-error" role="alert" className="text-[11.2px] text-danger">
               {errors.cursoPretendido.message}
             </span>
           )}
         </div>
 
         <div className="flex flex-col gap-1">
-          <label htmlFor="cidade" className="text-sm font-semibold text-text-primary">
+          <label htmlFor="cidade" className="text-[12.8px] font-semibold text-gray-80">
             Cidade <span className="text-danger">*</span>
           </label>
           <Dropdown
@@ -131,7 +131,7 @@ export function DadosPessoaisTab({ form }: DadosPessoaisTabProps) {
             aria-label="Cidade"
           />
           {errors.cidade && (
-            <span id="cidade-error" role="alert" className="text-sm text-danger">
+            <span id="cidade-error" role="alert" className="text-[11.2px] text-danger">
               {errors.cidade.message}
             </span>
           )}

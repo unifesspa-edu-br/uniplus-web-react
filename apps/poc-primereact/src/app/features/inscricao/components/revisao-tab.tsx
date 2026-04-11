@@ -37,8 +37,8 @@ export function RevisaoTab({ form }: RevisaoTabProps) {
 
   return (
     <div className="space-y-4" role="tabpanel" aria-label="Revisão">
-      <h2 className="text-xl font-bold text-text-primary">Revisão da Inscrição</h2>
-      <p className="text-sm text-text-secondary">
+      <h2 className="text-[24px] font-bold text-gray-80">Revisão da Inscrição</h2>
+      <p className="text-[12.8px] text-gray-60">
         Confira os dados preenchidos antes de enviar sua inscrição.
       </p>
 
@@ -47,24 +47,31 @@ export function RevisaoTab({ form }: RevisaoTabProps) {
         aria-label="Dados da inscrição para revisão"
         showGridlines
         pt={{
-          thead: { className: 'bg-primary' },
           bodyRow: {
-            className: 'border-b border-border odd:bg-surface even:bg-surface-alt hover:bg-surface-alt transition-colors',
+            className: 'even:bg-gray-2 hover:bg-primary-lightest border-t border-gray-10 transition-colors',
           },
           bodyCell: {
-            className: 'px-4 py-3 text-sm text-text-primary',
+            className: 'px-[16px] py-[12px] text-[12.8px] text-gray-80',
           },
         }}
       >
         <Column
           field="campo"
           header="Campo"
-          pt={{ headerCell: { className: 'px-4 py-3 text-left text-sm font-semibold text-white bg-primary' } }}
+          pt={{
+            headerCell: {
+              className: 'px-[16px] py-[12px] text-left text-[12.8px] font-semibold text-white bg-primary',
+            },
+          }}
         />
         <Column
           field="valor"
           header="Valor informado"
-          pt={{ headerCell: { className: 'px-4 py-3 text-left text-sm font-semibold text-white bg-primary' } }}
+          pt={{
+            headerCell: {
+              className: 'px-[16px] py-[12px] text-left text-[12.8px] font-semibold text-white bg-primary',
+            },
+          }}
         />
       </DataTable>
     </div>

@@ -20,7 +20,7 @@ export function ModalidadeTab({ form }: ModalidadeTabProps) {
     <div className="space-y-8" role="tabpanel" aria-label="Documentos">
       {/* Modalidades de concorrência */}
       <fieldset>
-        <legend className="text-sm font-semibold text-text-primary mb-3">
+        <legend className="text-[12.8px] font-semibold text-gray-80 mb-3">
           Modalidade de concorrência <span className="text-danger">*</span>
         </legend>
         <div
@@ -41,7 +41,7 @@ export function ModalidadeTab({ form }: ModalidadeTabProps) {
               />
               <label
                 htmlFor={`mod-${mod.value}`}
-                className="text-sm text-text-primary cursor-pointer"
+                className="text-[14px] text-gray-80 cursor-pointer"
               >
                 {mod.label}
               </label>
@@ -49,7 +49,7 @@ export function ModalidadeTab({ form }: ModalidadeTabProps) {
           ))}
         </div>
         {errors.modalidade && (
-          <span id="modalidade-error" role="alert" className="text-sm text-danger mt-2 block">
+          <span id="modalidade-error" role="alert" className="text-[11.2px] text-danger mt-2 block">
             {errors.modalidade.message}
           </span>
         )}
@@ -57,7 +57,7 @@ export function ModalidadeTab({ form }: ModalidadeTabProps) {
 
       {/* Opção de curso */}
       <fieldset>
-        <legend className="text-sm font-semibold text-text-primary mb-3">
+        <legend className="text-[12.8px] font-semibold text-gray-80 mb-3">
           Opção de curso <span className="text-danger">*</span>
         </legend>
         <div
@@ -78,7 +78,7 @@ export function ModalidadeTab({ form }: ModalidadeTabProps) {
               />
               <label
                 htmlFor={`opcao-${opcao.value}`}
-                className="text-sm text-text-primary cursor-pointer"
+                className="text-[14px] text-gray-80 cursor-pointer"
               >
                 {opcao.label}
               </label>
@@ -86,7 +86,7 @@ export function ModalidadeTab({ form }: ModalidadeTabProps) {
           ))}
         </div>
         {errors.opcaoCurso && (
-          <span id="opcao-error" role="alert" className="text-sm text-danger mt-2 block">
+          <span id="opcao-error" role="alert" className="text-[11.2px] text-danger mt-2 block">
             {errors.opcaoCurso.message}
           </span>
         )}

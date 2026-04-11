@@ -8,12 +8,12 @@ interface AppLayoutProps {
 
 export function AppLayout({ children }: AppLayoutProps) {
   return (
-    <div className="min-h-screen flex flex-col bg-surface-alt">
+    <div className="min-h-screen flex flex-col bg-gray-2">
       <GovbrHeader />
       <main
         id="conteudo-principal"
         role="main"
-        className="flex-1 max-w-7xl w-full mx-auto px-6 py-8"
+        className="flex-1 max-w-screen-xl w-full mx-auto px-[24px] py-[32px]"
       >
         {children}
       </main>

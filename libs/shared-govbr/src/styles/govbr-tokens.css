@@ -1,63 +1,81 @@
 /* Tokens oficiais do Gov.br Design System
  * Fonte: @govbr-ds/core
  * Ref.: https://www.gov.br/ds/
+ * Alinhado com a PoC Angular PrimeNG para comparação pixel-perfect
  */
 
 @theme {
-  /* Cores institucionais */
+  /* Cores institucionais — Blue Warm Vivid */
   --color-primary: #1351b4;
-  --color-primary-hover: #0c326f;
-  --color-primary-active: #071d41;
-  --color-secondary: #155bcb;
-  --color-highlight: #268744;
+  --color-primary-hover: #155bcb;
+  --color-primary-dark: #0c326f;
+  --color-primary-darkest: #071d41;
+  --color-primary-light: #2670e8;
+  --color-primary-lightest: #edf5ff;
+
+  /* Feedback */
+  --color-success: #168821;
+  --color-success-light: #e7f4e9;
   --color-warning: #ffcd07;
   --color-danger: #e52207;
-  --color-info: #155bcb;
-  --color-success: #168821;
-
-  /* Superfícies */
-  --color-surface: #ffffff;
-  --color-surface-alt: #f8f8f8;
-  --color-surface-dark: #071d41;
-
-  /* Texto */
-  --color-text-primary: #333333;
-  --color-text-secondary: #555555;
-  --color-text-inverse: #ffffff;
-  --color-text-disabled: #cccccc;
-
-  /* Bordas */
-  --color-border: #cccccc;
-  --color-border-strong: #888888;
+  --color-danger-light: #fcf0ee;
+  --color-info: #1351b4;
+  --color-info-light: #edf5ff;
 
   /* Focus ring — requisito legal (Decreto 9.756/2019) */
   --color-focus: #c2850c;
-  --focus-style: dashed;
-  --focus-width: 4px;
-  --focus-offset: 4px;
 
-  /* Tipografia */
+  /* Neutros */
+  --color-pure-0: #ffffff;
+  --color-pure-100: #000000;
+  --color-gray-2: #f8f8f8;
+  --color-gray-5: #ededed;
+  --color-gray-10: #e6e6e6;
+  --color-gray-20: #cccccc;
+  --color-gray-40: #888888;
+  --color-gray-60: #636363;
+  --color-gray-80: #333333;
+
+  /* Aliases semânticos para Tailwind */
+  --color-surface: #ffffff;
+  --color-surface-alt: #f8f8f8;
+  --color-surface-dark: #071d41;
+  --color-text-primary: #333333;
+  --color-text-secondary: #636363;
+  --color-text-inverse: #ffffff;
+  --color-border: #cccccc;
+  --color-border-light: #e6e6e6;
+
+  /* Tipografia — escala Gov.br DS */
   --font-family-base: 'Rawline', 'Raleway', sans-serif;
-  --font-size-scale-base: 14px;
-  --font-size-scale-up-01: 16.8px;
-  --font-size-scale-up-02: 20.16px;
-  --font-size-scale-up-03: 24.19px;
-  --font-size-scale-up-04: 29.03px;
-  --font-size-scale-up-05: 34.84px;
-  --font-size-scale-down-01: 11.67px;
+  --font-size-xs: 11.2px;
+  --font-size-sm: 12.8px;
+  --font-size-base: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 20px;
+  --font-size-xl: 24px;
+  --font-size-2xl: 32px;
+  --font-size-btn: 16.8px;
+  --font-size-tab: 20.16px;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semi-bold: 600;
   --font-weight-bold: 700;
 
-  /* Espaçamento */
-  --spacing-scale-half: 4px;
-  --spacing-scale-base: 8px;
-  --spacing-scale-2x: 16px;
-  --spacing-scale-3x: 24px;
-  --spacing-scale-4x: 32px;
-  --spacing-scale-5x: 40px;
-  --spacing-scale-6x: 48px;
+  /* Espaçamento — escala Gov.br DS (múltiplos de 4px) */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 24px;
+  --spacing-6: 32px;
+  --spacing-7: 40px;
+  --spacing-8: 48px;
+
+  /* Border radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-pill: 100px;
 
   /* Elevação */
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
@@ -65,13 +83,8 @@
   --shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.19);
 }
 
-/* Utilitários globais Gov.br */
-.govbr-focus {
-  outline: var(--focus-width) var(--focus-style) var(--color-focus);
-  outline-offset: var(--focus-offset);
-}
-
+/* Focus ring global — 4px dashed gold */
 *:focus-visible {
-  outline: var(--focus-width) var(--focus-style) var(--color-focus);
-  outline-offset: var(--focus-offset);
+  outline: 4px dashed var(--color-focus);
+  outline-offset: 4px;
 }
