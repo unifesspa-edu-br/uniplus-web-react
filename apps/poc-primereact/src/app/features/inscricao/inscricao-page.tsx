@@ -57,19 +57,28 @@ export function InscricaoPage() {
   if (submitStatus === 'success') {
     return (
       <div className="space-y-6">
+        <div>
+          <h1 className="text-[32px] font-bold text-gray-80 m-0">
+            Inscrição — Processo Seletivo 2026
+          </h1>
+          <p className="text-[12.8px] text-gray-60 mt-2 m-0">
+            Preencha seus dados, selecione a modalidade de concorrência e revise antes de enviar.
+          </p>
+        </div>
+
         <div className="govbr-message-success flex items-center gap-3 px-[20px] py-[16px] rounded" role="status" aria-live="polite">
           <svg aria-hidden="true" className="w-6 h-6 shrink-0 text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M20 6L9 17l-5-5" />
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+            <polyline points="22 4 12 14.01 9 11.01" />
           </svg>
           <div>
             <p className="font-semibold text-[12.8px] text-gray-80 m-0">Inscrição enviada com sucesso!</p>
             <p className="text-[12.8px] text-gray-60 m-0 mt-1">
-              Acompanhe o resultado no e-mail de confirmação enviado.
+              Sua inscrição foi registrada. Você receberá um e-mail de confirmação em breve.
             </p>
           </div>
         </div>
 
-        {/* Mostrar a tab de Revisão abaixo do sucesso, como na referência */}
         <TabView activeIndex={2}>
           <TabPanel header="Dados Pessoais" pt={TAB_PT} disabled>
             <div />
@@ -86,7 +95,6 @@ export function InscricaoPage() {
           <Button
             label="Enviar Inscrição"
             onClick={resetarFormulario}
-            className="govbr-btn-secondary"
           />
         </div>
       </div>
