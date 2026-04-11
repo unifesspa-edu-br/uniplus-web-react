@@ -81,6 +81,35 @@
 }
 
 /* Radio Gov.br DS — fora do @layer para vencer inline Tailwind utilities */
+
+/* Input radio: visualmente escondido mas FOCÁVEL via Tab */
+.govbr-radio-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Suprimir outline no input escondido */
+.govbr-radio-input:focus,
+.govbr-radio-input:focus-visible {
+  outline: none !important;
+}
+
+/* Transferir focus ring para o box visual quando input está focado */
+.govbr-radio-input:focus-visible + [data-pc-section="box"] .govbr-radio-box,
+.govbr-radio-input:focus-visible ~ [data-pc-section="box"] .govbr-radio-box,
+.govbr-radio-root:has(.govbr-radio-input:focus-visible) .govbr-radio-box {
+  outline: 4px dashed var(--color-focus) !important;
+  outline-offset: 4px;
+}
+
+/* Estado checked */
 [data-pc-name="radiobutton"][data-p-checked="true"] .govbr-radio-box {
   border-color: var(--color-primary) !important;
 }

@@ -53,10 +53,10 @@ export const govbrPassThrough: PrimeReactPTOptions = {
 
   radiobutton: {
     root: {
-      className: 'inline-flex items-center gap-[8px] cursor-pointer',
+      className: 'govbr-radio-root inline-flex items-center gap-[8px] cursor-pointer',
     },
     input: {
-      className: 'sr-only',
+      className: 'govbr-radio-input',
     },
     box: {
       className:
