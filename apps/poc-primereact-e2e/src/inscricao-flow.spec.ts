@@ -70,6 +70,8 @@ test.describe('Fluxo de inscrição — PoC PrimeReact + Gov.br DS', () => {
     await expect(page.getByText('Nome é obrigatório')).toBeVisible();
     await expect(page.getByText('CPF é obrigatório')).toBeVisible();
     await expect(page.getByText('E-mail é obrigatório')).toBeVisible();
+    // Aguardar re-render para aria-invalid e bordas vermelhas
+    await expect(page.locator('#nomeCompleto[aria-invalid="true"]')).toBeVisible();
 
     await screenshot(page, '03-validacao-erros');
   });
@@ -126,9 +128,12 @@ test.describe('Fluxo de inscrição — PoC PrimeReact + Gov.br DS', () => {
     await page.locator('[role="tablist"] [role="tab"]', { hasText: 'Documentos' }).click();
 
     await page.locator('label', { hasText: 'Ampla Concorrência' }).click();
+    await page.waitForTimeout(200);
 
     const radioInput = page.locator('#mod-AC');
     await expect(radioInput).toBeChecked();
+    // Aguardar PrimeReact atualizar data-p-checked no DOM visual
+    await expect(page.locator('[data-pc-name="radiobutton"][data-p-checked="true"]').first()).toBeVisible();
 
     await screenshot(page, '08-modalidade-selecionada');
   });
@@ -138,9 +143,11 @@ test.describe('Fluxo de inscrição — PoC PrimeReact + Gov.br DS', () => {
     await page.locator('[role="tablist"] [role="tab"]', { hasText: 'Documentos' }).click();
 
     await page.locator('label', { hasText: '1ª Opção' }).click();
+    await page.waitForTimeout(200);
 
     const radioInput = page.locator('#opcao-1');
     await expect(radioInput).toBeChecked();
+    await expect(page.locator('[data-pc-name="radiobutton"][data-p-checked="true"]').first()).toBeVisible();
 
     await screenshot(page, '09-opcao-curso');
   });
