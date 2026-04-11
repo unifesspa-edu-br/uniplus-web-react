@@ -142,7 +142,6 @@ export function InscricaoPage() {
               type="button"
               label="Enviar Inscrição"
               onClick={abrirConfirmacao}
-              className="govbr-btn-secondary"
             />
           )}
         </div>
