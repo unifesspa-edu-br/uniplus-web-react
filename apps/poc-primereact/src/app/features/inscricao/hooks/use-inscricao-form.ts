@@ -61,9 +61,14 @@ export function useInscricaoForm() {
     setShowDialog(true);
   };
 
-  const confirmarInscricao = () => {
+  const confirmarInscricao = async () => {
     setShowDialog(false);
-    setSubmitStatus('success');
+    const isValid = await form.trigger();
+    if (isValid) {
+      setSubmitStatus('success');
+    } else {
+      setSubmitStatus('error');
+    }
   };
 
   const cancelarConfirmacao = () => {

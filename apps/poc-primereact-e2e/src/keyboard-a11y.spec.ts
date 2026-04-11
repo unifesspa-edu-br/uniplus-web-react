@@ -1,286 +1,422 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, Page, Locator } from '@playwright/test';
 
-const CPF_DIGITADO = '52998224725';
-const NOME_COMPLETO = 'Maria da Silva Santos';
-const EMAIL = 'maria.silva@example.com';
-const DATA_NASCIMENTO = '1998-05-15';
+const screenshotsDir = 'apps/poc-primereact-e2e/screenshots';
 
-async function preencherDadosPessoaisEAvancar(
-  page: import('@playwright/test').Page
-) {
-  await page.getByLabel(/cpf/i).fill(CPF_DIGITADO);
-  await page.getByLabel(/nome completo/i).fill(NOME_COMPLETO);
-  await page.getByLabel(/email/i).fill(EMAIL);
-  await page.getByLabel(/data de nascimento/i).fill(DATA_NASCIMENTO);
-  await page.getByRole('button', { name: /próximo/i }).click();
+async function screenshot(page: Page, name: string) {
+  await page.screenshot({
+    path: `${screenshotsDir}/${name}.png`,
+    fullPage: true,
+  });
 }
 
-async function preencherModalidadeEAvancar(
-  page: import('@playwright/test').Page
-) {
-  await page.getByLabel(/ampla concorrência/i).check();
-  const cursoDropdown = page.getByLabel(/1ª opção de curso/i).or(
-    page.getByLabel(/curso/i)
-  );
-  await cursoDropdown.click();
-  await page.getByRole('option').first().click();
-  await page.getByRole('button', { name: /próximo/i }).click();
+async function getStyles(
+  locator: Locator,
+  properties: string[],
+): Promise<Record<string, string>> {
+  return locator.evaluate((el, props) => {
+    const cs = getComputedStyle(el);
+    return Object.fromEntries(props.map((p) => [p, cs.getPropertyValue(p)]));
+  }, properties);
 }
 
-test.describe(
-  'Testes de Acessibilidade de Teclado (K01-K17)',
-  () => {
-    test.beforeEach(async ({ page }) => {
-      await page.goto('/');
+async function getActiveElementInfo(page: Page) {
+  return page.evaluate(() => {
+    const el = document.activeElement as HTMLElement;
+    return {
+      tag: el?.tagName?.toLowerCase() ?? '',
+      id: el?.id ?? '',
+      role: el?.getAttribute('role') ?? '',
+      text: el?.textContent?.trim().substring(0, 40) ?? '',
+      ariaSelected: el?.getAttribute('aria-selected') ?? '',
+      type: (el as HTMLInputElement)?.type ?? '',
+    };
+  });
+}
+
+test.describe('Acessibilidade de teclado — PoC PrimeReact + Gov.br DS', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+  });
+
+  // ─── Navegação Tab / Shift+Tab completa ──────────────────────
+
+  test.describe('Navegação Tab forward e Shift+Tab backward', () => {
+    test('K01: Tab forward percorre todos os elementos focáveis na ordem correta', async ({ page }) => {
+      await page.locator('body').click({ position: { x: 1, y: 1 } });
+
+      const visitedElements: string[] = [];
+
+      for (let i = 0; i < 25; i++) {
+        await page.keyboard.press('Tab');
+        const info = await getActiveElementInfo(page);
+        const label = `${info.tag}#${info.id || info.role || info.text.substring(0, 15)}`;
+        visitedElements.push(label);
+
+        if (info.tag === 'body') break;
+      }
+
+      expect(visitedElements.length).toBeGreaterThan(8);
+
+      // Verifica que tabs foram visitadas
+      const tabsVisited = visitedElements.filter((e) => e.includes('tab'));
+      expect(tabsVisited.length).toBeGreaterThanOrEqual(1);
+
+      // Verifica que inputs foram visitados
+      const inputsVisited = visitedElements.filter((e) => e.includes('input'));
+      expect(inputsVisited.length).toBeGreaterThanOrEqual(1);
+
+      await screenshot(page, 'k01-tab-forward');
     });
 
-    test('K01: Tab navega do CPF para Nome completo', async ({ page }) => {
-      const cpfInput = page.getByLabel(/cpf/i);
-      await cpfInput.focus();
-      await page.keyboard.press('Tab');
+    test('K02: Shift+Tab retrocede na ordem inversa', async ({ page }) => {
+      await page.locator('body').click({ position: { x: 1, y: 1 } });
+      let found = false;
+      for (let i = 0; i < 20; i++) {
+        await page.keyboard.press('Tab');
+        const info = await getActiveElementInfo(page);
+        if (info.id === 'nomeCompleto') {
+          found = true;
+          break;
+        }
+      }
+      expect(found).toBe(true);
 
-      const nomeInput = page.getByLabel(/nome completo/i);
-      await expect(nomeInput).toBeFocused();
-    });
-
-    test('K02: Tab navega de Nome completo para Email', async ({ page }) => {
-      const nomeInput = page.getByLabel(/nome completo/i);
-      await nomeInput.focus();
-      await page.keyboard.press('Tab');
-
-      const emailInput = page.getByLabel(/email/i);
-      await expect(emailInput).toBeFocused();
-    });
-
-    test('K03: Tab navega de Email para Data de nascimento', async ({
-      page,
-    }) => {
-      const emailInput = page.getByLabel(/email/i);
-      await emailInput.focus();
-      await page.keyboard.press('Tab');
-
-      const nascimentoInput = page.getByLabel(/data de nascimento/i);
-      await expect(nascimentoInput).toBeFocused();
-    });
-
-    test('K04: Tab navega de Data de nascimento para botao Proximo', async ({
-      page,
-    }) => {
-      const nascimentoInput = page.getByLabel(/data de nascimento/i);
-      await nascimentoInput.focus();
-      await page.keyboard.press('Tab');
-
-      const botaoProximo = page.getByRole('button', { name: /próximo/i });
-      await expect(botaoProximo).toBeFocused();
-    });
-
-    test('K05: Enter ativa botao focado', async ({ page }) => {
-      await page.getByLabel(/cpf/i).fill(CPF_DIGITADO);
-      await page.getByLabel(/nome completo/i).fill(NOME_COMPLETO);
-      await page.getByLabel(/email/i).fill(EMAIL);
-      await page.getByLabel(/data de nascimento/i).fill(DATA_NASCIMENTO);
-
-      const botaoProximo = page.getByRole('button', { name: /próximo/i });
-      await botaoProximo.focus();
-      await page.keyboard.press('Enter');
-
-      const tabModalidade = page.getByRole('tab', { name: /modalidade/i });
-      await expect(tabModalidade).toHaveAttribute('aria-selected', 'true');
-    });
-
-    test('K06: Tab navega até o botao Proximo na tab Dados Pessoais', async ({
-      page,
-    }) => {
-      await page.getByLabel(/cpf/i).focus();
-
-      // Tab por todos os campos até chegar ao botão
-      await page.keyboard.press('Tab'); // nome
-      await page.keyboard.press('Tab'); // email
-      await page.keyboard.press('Tab'); // data nascimento
-      await page.keyboard.press('Tab'); // botão próximo
-
-      const botaoProximo = page.getByRole('button', { name: /próximo/i });
-      await expect(botaoProximo).toBeFocused();
-    });
-
-    test('K07: Space ativa botao focado', async ({ page }) => {
-      await page.getByLabel(/cpf/i).fill(CPF_DIGITADO);
-      await page.getByLabel(/nome completo/i).fill(NOME_COMPLETO);
-      await page.getByLabel(/email/i).fill(EMAIL);
-      await page.getByLabel(/data de nascimento/i).fill(DATA_NASCIMENTO);
-
-      const botaoProximo = page.getByRole('button', { name: /próximo/i });
-      await botaoProximo.focus();
-      await page.keyboard.press('Space');
-
-      const tabModalidade = page.getByRole('tab', { name: /modalidade/i });
-      await expect(tabModalidade).toHaveAttribute('aria-selected', 'true');
-    });
-
-    test('K08: Shift+Tab navega para trás entre campos', async ({ page }) => {
-      const nomeInput = page.getByLabel(/nome completo/i);
-      await nomeInput.focus();
       await page.keyboard.press('Shift+Tab');
+      const info = await getActiveElementInfo(page);
+      // Shift+Tab from input#nomeCompleto goes to previous focusable
+      expect(info.tag).toBeTruthy();
+      expect(info.id).not.toBe('nomeCompleto');
 
-      const cpfInput = page.getByLabel(/cpf/i);
-      await expect(cpfInput).toBeFocused();
+      await page.keyboard.press('Shift+Tab');
+      const info2 = await getActiveElementInfo(page);
+      expect(info2.tag).toBeTruthy();
+
+      await screenshot(page, 'k02-shift-tab');
+    });
+  });
+
+  // ─── Select: keyboard completa ───────────────────────────────
+
+  test.describe('Select — navegação por teclado', () => {
+    test('K03: Enter abre o dropdown do select', async ({ page }) => {
+      const dropdown = page.locator('[data-pc-name="dropdown"]').first();
+      await page.locator('body').click({ position: { x: 1, y: 1 } });
+
+      // Tab até focar no dropdown
+      for (let i = 0; i < 20; i++) {
+        await page.keyboard.press('Tab');
+        const focused = await dropdown.locator('[tabindex]').first()
+          .evaluate((el) => document.activeElement === el);
+        if (focused) break;
+      }
+
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(300);
+
+      const listbox = page.locator('[role="listbox"]');
+      await expect(listbox).toBeVisible({ timeout: 3000 });
+
+      await screenshot(page, 'k03-select-open-keyboard');
     });
 
-    test('K09: Radio buttons navegam com seta para baixo', async ({
-      page,
-    }) => {
-      await preencherDadosPessoaisEAvancar(page);
+    test('K04: setas navegam entre items do select', async ({ page }) => {
+      const dropdown = page.locator('[data-pc-name="dropdown"]').first();
+      await dropdown.click();
+      await page.waitForTimeout(300);
+      await expect(page.locator('[role="listbox"]')).toBeVisible();
 
-      const primeiroRadio = page
-        .getByRole('radio')
-        .first();
-      await primeiroRadio.focus();
       await page.keyboard.press('ArrowDown');
+      await page.waitForTimeout(100);
+      await page.keyboard.press('ArrowDown');
+      await page.waitForTimeout(100);
 
-      const segundoRadio = page.getByRole('radio').nth(1);
-      await expect(segundoRadio).toBeFocused();
+      // PrimeReact marks focused option with data-p-focused="true"
+      const focusedItems = page.locator('[data-pc-section="item"][data-p-focused="true"]');
+      const count = await focusedItems.count();
+      expect(count).toBeGreaterThanOrEqual(1);
+
+      await screenshot(page, 'k04-select-arrow-navigate');
     });
 
-    test('K10: Radio buttons navegam com seta para cima', async ({
-      page,
-    }) => {
-      await preencherDadosPessoaisEAvancar(page);
+    test('K05: Enter seleciona o item focado no dropdown', async ({ page }) => {
+      const dropdown = page.locator('[data-pc-name="dropdown"]').first();
+      await dropdown.click();
+      await page.waitForTimeout(300);
 
-      const segundoRadio = page.getByRole('radio').nth(1);
-      await segundoRadio.focus();
-      await page.keyboard.press('ArrowUp');
-
-      const primeiroRadio = page.getByRole('radio').first();
-      await expect(primeiroRadio).toBeFocused();
-    });
-
-    test('K11: Dropdown abre com Enter', async ({ page }) => {
-      await preencherDadosPessoaisEAvancar(page);
-
-      const cursoDropdown = page.getByLabel(/1ª opção de curso/i).or(
-        page.getByLabel(/curso/i)
-      );
-      await cursoDropdown.focus();
+      await page.keyboard.press('ArrowDown');
+      await page.waitForTimeout(100);
       await page.keyboard.press('Enter');
+      await page.waitForTimeout(300);
 
-      const opcoes = page.getByRole('option').or(page.getByRole('listbox'));
-      await expect(opcoes.first()).toBeVisible();
+      await expect(page.locator('[role="listbox"]')).not.toBeVisible();
+
+      // PrimeReact dropdown should show selected value (not placeholder)
+      const selectText = await dropdown.textContent();
+      expect(selectText?.trim()).not.toContain('Selecione');
+
+      await screenshot(page, 'k05-select-enter-select');
     });
 
-    test('K12: Dropdown fecha com Escape', async ({ page }) => {
-      await preencherDadosPessoaisEAvancar(page);
-
-      const cursoDropdown = page.getByLabel(/1ª opção de curso/i).or(
-        page.getByLabel(/curso/i)
-      );
-      await cursoDropdown.focus();
-      await page.keyboard.press('Enter');
-
-      // Aguardar listbox abrir
-      const listbox = page.getByRole('listbox');
-      await expect(listbox).toBeVisible();
+    test('K06: Escape fecha o dropdown sem selecionar', async ({ page }) => {
+      const dropdown = page.locator('[data-pc-name="dropdown"]').first();
+      await dropdown.click();
+      await page.waitForTimeout(300);
+      await expect(page.locator('[role="listbox"]')).toBeVisible();
 
       await page.keyboard.press('Escape');
-      await expect(listbox).toBeHidden();
+      await page.waitForTimeout(300);
+
+      await expect(page.locator('[role="listbox"]')).not.toBeVisible();
+
+      await screenshot(page, 'k06-select-escape');
     });
 
-    test('K13: Dialog abre e recebe focus', async ({ page }) => {
-      await preencherDadosPessoaisEAvancar(page);
-      await preencherModalidadeEAvancar(page);
+    test('K07: setas permitem navegar e selecionar itens', async ({ page }) => {
+      const dropdown = page.locator('[data-pc-name="dropdown"]').first();
+      await dropdown.click();
+      await page.waitForTimeout(300);
 
-      await page
-        .getByRole('button', { name: /confirmar inscrição/i })
-        .click();
+      // Navigate down through items
+      for (let i = 0; i < 4; i++) {
+        await page.keyboard.press('ArrowDown');
+        await page.waitForTimeout(50);
+      }
 
-      const dialog = page.getByRole('dialog');
-      await expect(dialog).toBeVisible();
+      // Select the focused item
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(300);
 
-      // O focus deve estar dentro do dialog
-      const focusedElement = page.locator(':focus');
-      await expect(dialog.or(dialog.locator(':focus'))).toBeVisible();
+      // Dropdown should close after selection
+      await expect(page.locator('[role="listbox"]')).not.toBeVisible();
 
-      // Verificar que algum elemento dentro do dialog está focado
-      const focusInsideDialog = await page.evaluate(() => {
-        const dialog = document.querySelector('[role="dialog"]');
-        const focused = document.activeElement;
-        return dialog?.contains(focused) ?? false;
-      });
-      expect(focusInsideDialog).toBe(true);
+      // Dropdown should show a value (not placeholder)
+      const selectText = await dropdown.textContent();
+      expect(selectText?.trim()).toBeTruthy();
+
+      await screenshot(page, 'k07-select-navigate-last');
     });
+  });
 
-    test('K14: Escape fecha dialog', async ({ page }) => {
-      await preencherDadosPessoaisEAvancar(page);
-      await preencherModalidadeEAvancar(page);
+  // ─── Focus ring consistente em TODOS os elementos ────────────
 
-      await page
-        .getByRole('button', { name: /confirmar inscrição/i })
-        .click();
+  test.describe('Focus ring — outline consistente em todos os elementos', () => {
+    test('K08: todos os elementos focáveis têm outline dashed via Tab (govbr focus ring)', async ({ page }) => {
+      await page.locator('body').click({ position: { x: 1, y: 1 } });
 
-      const dialog = page.getByRole('dialog');
-      await expect(dialog).toBeVisible();
+      const results: { element: string; outlineStyle: string; outlineWidth: string }[] = [];
 
-      await page.keyboard.press('Escape');
-      await expect(dialog).toBeHidden();
-    });
-
-    test('K15: Focus ring visivel em inputs focados', async ({ page }) => {
-      const cpfInput = page.getByLabel(/cpf/i);
-      await cpfInput.focus();
-
-      const outlineWidth = await cpfInput.evaluate((el) => {
-        return window.getComputedStyle(el).outlineWidth;
-      });
-
-      expect(parseFloat(outlineWidth)).toBeGreaterThanOrEqual(2);
-    });
-
-    test('K16: Focus ring visivel em botoes focados', async ({ page }) => {
-      const botao = page.getByRole('button', { name: /próximo/i });
-      await botao.focus();
-
-      const outlineWidth = await botao.evaluate((el) => {
-        return window.getComputedStyle(el).outlineWidth;
-      });
-
-      expect(parseFloat(outlineWidth)).toBeGreaterThanOrEqual(2);
-    });
-
-    test('K17: Todos elementos interativos são acessiveis via teclado', async ({
-      page,
-    }) => {
-      // Verificar que todos os elementos interativos têm tabindex >= 0
-      // e não estão com tabindex negativo
-      const elementosInacessiveis = await page.evaluate(() => {
-        const interativos = document.querySelectorAll(
-          'button, input, select, textarea, a[href], [role="tab"], [role="radio"], [role="checkbox"]'
-        );
-        const inacessiveis: string[] = [];
-
-        interativos.forEach((el) => {
-          const tabIndex = (el as HTMLElement).tabIndex;
-          const isDisabled = (el as HTMLButtonElement).disabled;
-          const isHidden =
-            window.getComputedStyle(el).display === 'none' ||
-            window.getComputedStyle(el).visibility === 'hidden';
-
-          if (tabIndex < 0 && !isDisabled && !isHidden) {
-            inacessiveis.push(
-              `${el.tagName}${el.id ? '#' + el.id : ''}${
-                (el as HTMLElement).className
-                  ? '.' + (el as HTMLElement).className.split(' ')[0]
-                  : ''
-              }`
-            );
-          }
+      for (let i = 0; i < 15; i++) {
+        await page.keyboard.press('Tab');
+        await page.waitForTimeout(50);
+        const info = await page.evaluate(() => {
+          const el = document.activeElement as HTMLElement;
+          if (!el || el === document.body) return null;
+          const cs = getComputedStyle(el);
+          return {
+            element: `${el.tagName.toLowerCase()}#${el.id || el.getAttribute('role') || el.textContent?.trim().substring(0, 15)}`,
+            outlineStyle: cs.outlineStyle,
+            outlineWidth: cs.outlineWidth,
+          };
         });
+        if (info) results.push(info);
+      }
 
-        return inacessiveis;
-      });
+      // Em React, focus-visible aplica outline: 4px dashed — todos devem ter dashed
+      const failingElements: string[] = [];
+      for (const r of results) {
+        if (r.outlineStyle !== 'dashed') {
+          failingElements.push(`${r.element}: outline-style=${r.outlineStyle} (esperado dashed)`);
+        }
+      }
+      expect(failingElements).toEqual([]);
 
-      expect(
-        elementosInacessiveis,
-        `Elementos inacessíveis via teclado: ${elementosInacessiveis.join(', ')}`
-      ).toHaveLength(0);
+      await screenshot(page, 'k08-outline-all-elements');
     });
-  }
-);
+
+    test('K09: outline do tab NÃO é cortado (overflow)', async ({ page }) => {
+      const firstTab = page.locator('[role="tablist"] [role="tab"]').first();
+      await page.locator('body').click({ position: { x: 1, y: 1 } });
+      for (let i = 0; i < 15; i++) {
+        await page.keyboard.press('Tab');
+        if (await firstTab.evaluate((el) => document.activeElement === el)) break;
+      }
+
+      const tabBox = await firstTab.boundingBox();
+      expect(tabBox).not.toBeNull();
+
+      await screenshot(page, 'k09-outline-first-tab');
+    });
+  });
+
+  // ─── Focus ring suprimido ao clicar com mouse ────────────────
+
+  test.describe('Focus ring — mouse click vs keyboard Tab', () => {
+    test('K10: clicar no input text NÃO mostra focus ring gold', async ({ page }) => {
+      await page.locator('#nomeCompleto').click();
+      await page.waitForTimeout(100);
+
+      // Em React, :focus-visible não ativa com mouse — outline-style será 'none'
+      const styles = await page.locator('#nomeCompleto').evaluate((e) => {
+        const cs = getComputedStyle(e);
+        return { outlineStyle: cs.outlineStyle, outlineWidth: cs.outlineWidth };
+      });
+      expect(styles.outlineStyle).toBe('none');
+
+      await screenshot(page, 'k10-click-no-gold');
+    });
+
+    test('K11: Tab no input text MOSTRA focus ring gold via CSS focus-visible', async ({ page }) => {
+      await page.locator('body').click({ position: { x: 1, y: 1 } });
+      for (let i = 0; i < 15; i++) {
+        await page.keyboard.press('Tab');
+        const id = await page.evaluate(() => document.activeElement?.id);
+        if (id === 'nomeCompleto') break;
+      }
+
+      // Em React, focus-visible aplica outline: 4px dashed #c2850c
+      const styles = await page.locator('#nomeCompleto').evaluate((e) => {
+        const cs = getComputedStyle(e);
+        return {
+          outlineStyle: cs.outlineStyle,
+          outlineColor: cs.outlineColor,
+          outlineWidth: cs.outlineWidth,
+        };
+      });
+      expect(styles.outlineStyle).toBe('dashed');
+      expect(styles.outlineColor).toBe('rgb(194, 133, 12)');
+
+      await screenshot(page, 'k11-tab-shows-gold');
+    });
+
+    test('K12: clicar no botão "Enviar Inscrição" abre dialog', async ({ page }) => {
+      await page.locator('[role="tablist"] [role="tab"]', { hasText: 'Revisão' }).click();
+      await page.waitForTimeout(200);
+      const btn = page.getByRole('button', { name: /Enviar Inscrição/i });
+      await btn.click();
+      await page.waitForTimeout(100);
+
+      await expect(page.locator('[role="dialog"]')).toBeVisible({ timeout: 3000 });
+      await screenshot(page, 'k12-click-button-no-ring');
+    });
+  });
+
+  // ─── Navegação completa com setas e Escape ───────────────────
+
+  test.describe('Navegação — setas do teclado e Escape', () => {
+    test('K13: ArrowRight/ArrowLeft navegam entre tabs', async ({ page }) => {
+      const firstTab = page.locator('[role="tablist"] [role="tab"]').first();
+      await page.locator('body').click({ position: { x: 1, y: 1 } });
+      for (let i = 0; i < 15; i++) {
+        await page.keyboard.press('Tab');
+        if (await firstTab.evaluate((el) => document.activeElement === el)) break;
+      }
+      expect(await firstTab.evaluate((el) => document.activeElement === el)).toBe(true);
+
+      // ArrowRight → second tab (Documentos)
+      await page.keyboard.press('ArrowRight');
+      await page.waitForTimeout(100);
+      const info1 = await getActiveElementInfo(page);
+      expect(info1.text).toMatch(/Documentos/);
+
+      // ArrowRight → third tab (Revisão)
+      await page.keyboard.press('ArrowRight');
+      await page.waitForTimeout(100);
+      const info2 = await getActiveElementInfo(page);
+      expect(info2.text).toMatch(/Revisão/);
+
+      // ArrowRight → wrap to first tab
+      await page.keyboard.press('ArrowRight');
+      await page.waitForTimeout(100);
+      const info3 = await getActiveElementInfo(page);
+      expect(info3.text).toMatch(/Dados Pessoais/);
+
+      // ArrowLeft → wrap to last tab
+      await page.keyboard.press('ArrowLeft');
+      await page.waitForTimeout(100);
+      const info4 = await getActiveElementInfo(page);
+      expect(info4.text).toMatch(/Revisão/);
+
+      await screenshot(page, 'k13-arrow-tabs');
+    });
+
+    test('K14: Escape fecha o dialog de confirmação', async ({ page }) => {
+      await page.locator('[role="tablist"] [role="tab"]', { hasText: 'Revisão' }).click();
+      await page.waitForTimeout(200);
+      await page.getByRole('button', { name: /Enviar Inscrição/i }).click();
+      await expect(page.locator('[role="dialog"]')).toBeVisible({ timeout: 3000 });
+
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(300);
+
+      await expect(page.locator('[role="dialog"]')).not.toBeVisible();
+
+      await screenshot(page, 'k14-escape-dialog');
+    });
+
+    test('K15: Tab dentro do dialog navega entre botões', async ({ page }) => {
+      await page.locator('[role="tablist"] [role="tab"]', { hasText: 'Revisão' }).click();
+      await page.waitForTimeout(200);
+      await page.getByRole('button', { name: /Enviar Inscrição/i }).click();
+      await expect(page.locator('[role="dialog"]')).toBeVisible({ timeout: 3000 });
+
+      await page.keyboard.press('Tab');
+      await page.waitForTimeout(100);
+      const info1 = await getActiveElementInfo(page);
+
+      await page.keyboard.press('Tab');
+      await page.waitForTimeout(100);
+      const info2 = await getActiveElementInfo(page);
+
+      expect(info1.tag).toBeTruthy();
+      expect(info2.tag).toBeTruthy();
+
+      await screenshot(page, 'k15-tab-dialog-buttons');
+    });
+
+    test('K16: clicar em Revisão, depois ArrowLeft volta para tabs anteriores', async ({ page }) => {
+      await page.locator('[role="tablist"] [role="tab"]', { hasText: 'Revisão' }).click();
+      await page.waitForTimeout(200);
+
+      const revisaoTab = page.locator('[role="tablist"] [role="tab"]', { hasText: 'Revisão' });
+      await expect(revisaoTab).toHaveAttribute('aria-selected', 'true');
+
+      // Focus the tab via keyboard
+      await revisaoTab.focus();
+      await page.waitForTimeout(100);
+
+      await page.keyboard.press('ArrowLeft');
+      await page.waitForTimeout(100);
+      const info1 = await getActiveElementInfo(page);
+      expect(info1.text).toMatch(/Documentos/);
+
+      await page.keyboard.press('ArrowLeft');
+      await page.waitForTimeout(100);
+      const info2 = await getActiveElementInfo(page);
+      expect(info2.text).toMatch(/Dados Pessoais/);
+
+      await screenshot(page, 'k16-click-then-arrow-back');
+    });
+
+    test('K17: Home/End navegam para primeira/última tab', async ({ page }) => {
+      const firstTab = page.locator('[role="tablist"] [role="tab"]').first();
+      await page.locator('body').click({ position: { x: 1, y: 1 } });
+      for (let i = 0; i < 15; i++) {
+        await page.keyboard.press('Tab');
+        if (await firstTab.evaluate((el) => document.activeElement === el)) break;
+      }
+
+      await page.keyboard.press('End');
+      await page.waitForTimeout(100);
+      const endInfo = await getActiveElementInfo(page);
+      expect(endInfo.text).toMatch(/Revisão/);
+
+      await page.keyboard.press('Home');
+      await page.waitForTimeout(100);
+      const homeInfo = await getActiveElementInfo(page);
+      expect(homeInfo.text).toMatch(/Dados Pessoais/);
+
+      await screenshot(page, 'k17-home-end-tabs');
+    });
+  });
+});

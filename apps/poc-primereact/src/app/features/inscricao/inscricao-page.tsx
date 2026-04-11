@@ -33,6 +33,25 @@ export function InscricaoPage() {
     resetarFormulario,
   } = useInscricaoForm();
 
+  if (submitStatus === 'error') {
+    return (
+      <div className="space-y-6">
+        <div className="flex items-center gap-3 px-5 py-4 rounded-lg border border-danger bg-danger/10" role="alert" aria-live="assertive">
+          <svg aria-hidden="true" className="w-6 h-6 shrink-0 text-danger" viewBox="0 0 20 20" fill="currentColor">
+            <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
+          </svg>
+          <div>
+            <p className="text-base font-semibold text-danger m-0">Formulário incompleto</p>
+            <p className="text-sm text-text-secondary m-0 mt-1">
+              Preencha todos os campos obrigatórios antes de enviar.
+            </p>
+          </div>
+        </div>
+        <Button label="Voltar ao formulário" onClick={resetarFormulario} />
+      </div>
+    );
+  }
+
   if (submitStatus === 'success') {
     return (
       <div className="space-y-6">

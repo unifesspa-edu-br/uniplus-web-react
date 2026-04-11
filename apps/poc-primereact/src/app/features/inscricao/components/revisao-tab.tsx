@@ -48,10 +48,6 @@ export function RevisaoTab({ form }: RevisaoTabProps) {
         showGridlines
         pt={{
           thead: { className: 'bg-primary' },
-          headerCell: {
-            className:
-              'px-4 py-3 text-left text-sm font-semibold text-white bg-primary border-b-0',
-          },
           bodyRow: {
             className: 'border-b border-border odd:bg-surface even:bg-surface-alt hover:bg-surface-alt transition-colors',
           },
@@ -60,8 +56,16 @@ export function RevisaoTab({ form }: RevisaoTabProps) {
           },
         }}
       >
-        <Column field="campo" header="Campo" />
-        <Column field="valor" header="Valor informado" />
+        <Column
+          field="campo"
+          header="Campo"
+          pt={{ headerCell: { className: 'px-4 py-3 text-left text-sm font-semibold text-white bg-primary' } }}
+        />
+        <Column
+          field="valor"
+          header="Valor informado"
+          pt={{ headerCell: { className: 'px-4 py-3 text-left text-sm font-semibold text-white bg-primary' } }}
+        />
       </DataTable>
     </div>
   );

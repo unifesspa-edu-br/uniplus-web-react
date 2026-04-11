@@ -79,10 +79,10 @@ export const govbrPassThrough: PrimeReactPTOptions = {
 
   dialog: {
     root: {
-      className: 'fixed inset-0 z-50 flex items-center justify-center',
+      className: 'bg-surface rounded-lg shadow-lg max-w-lg w-full max-h-[80vh] overflow-y-auto',
     },
     mask: {
-      className: 'fixed inset-0 bg-black/50',
+      className: 'fixed inset-0 bg-black/50 z-50 flex items-center justify-center',
     },
     header: {
       className:
@@ -92,7 +92,7 @@ export const govbrPassThrough: PrimeReactPTOptions = {
       className: 'text-lg font-semibold text-text-primary',
     },
     content: {
-      className: 'px-6 py-4 bg-surface rounded-lg shadow-lg max-w-lg w-full max-h-[80vh] overflow-y-auto',
+      className: 'px-6 py-4',
     },
     footer: {
       className: 'flex justify-end gap-3 px-6 py-4 border-t border-border',
