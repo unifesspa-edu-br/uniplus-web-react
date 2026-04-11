@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+tmp/
+out-tsc/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Nx
+.nx/cache
+.nx/workspace-data
+
+# Vite
+vite.config.ts.timestamp-*
+
+# Vitest
+vitest.config.ts.timestamp-*
+
+# Test output
+test-results/
+playwright-report/
+coverage/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Claude Code
+.claude/settings.local.json
+
+# Angular (not used, but just in case)
+.angular/
