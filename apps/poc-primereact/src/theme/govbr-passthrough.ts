@@ -41,7 +41,7 @@ export const govbrPassThrough: PrimeReactPTOptions = {
     },
     item: {
       className:
-        'px-[12px] py-[8px] cursor-pointer transition-colors hover:bg-primary-lightest aria-selected:bg-primary aria-selected:text-white focus-govbr text-[14px] text-gray-80',
+        'px-[12px] py-[8px] cursor-pointer transition-colors hover:bg-primary-lightest aria-selected:bg-primary aria-selected:text-white text-[14px] text-gray-80 outline-none',
     },
     list: {
       className: 'list-none m-0 p-0',

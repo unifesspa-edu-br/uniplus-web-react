@@ -83,8 +83,9 @@
   --shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.19);
 }
 
-/* Focus ring global — 4px dashed gold */
-*:focus-visible {
+/* Focus ring global — 4px dashed gold
+   Exclui itens de listbox/dropdown que usam background para indicar foco */
+*:focus-visible:not([role="option"]):not([data-pc-section="item"]) {
   outline: 4px dashed var(--color-focus);
   outline-offset: 4px;
 }

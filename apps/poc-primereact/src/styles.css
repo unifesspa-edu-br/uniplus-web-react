@@ -80,6 +80,15 @@
   }
 }
 
+/* Dropdown Gov.br DS — itens usam background para indicar foco, não outline */
+li[id^="dropdownItem"]:focus,
+li[id^="dropdownItem"]:focus-visible {
+  outline: none !important;
+}
+li[id^="dropdownItem"][data-p-focused="true"] {
+  background-color: var(--color-primary-lightest) !important;
+}
+
 /* Dropdown Gov.br DS — focus ring no container quando input interno está focado */
 [data-pc-name="dropdown"]:has(input:focus-visible) {
   outline: 4px dashed var(--color-focus) !important;
