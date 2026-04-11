@@ -1,6 +1,17 @@
 import { TabView, TabPanel } from 'primereact/tabview';
 import { Button } from 'primereact/button';
-import { Message } from 'primereact/message';
+
+const TAB_PT = {
+  header: {
+    className: 'govbr-tab-header',
+  },
+  headerAction: {
+    className: 'govbr-tab-link focus-govbr',
+  },
+  content: {
+    className: 'py-4',
+  },
+};
 import { useInscricaoForm } from './hooks/use-inscricao-form';
 import { DadosPessoaisTab } from './components/dados-pessoais-tab';
 import { ModalidadeTab } from './components/modalidade-tab';
@@ -24,12 +35,13 @@ export function InscricaoPage() {
 
   if (submitStatus === 'success') {
     return (
-      <div className="space-y-4">
-        <Message
-          severity="success"
-          text="Inscrição realizada com sucesso!"
-          className="!bg-success/10 !border-success !text-success w-full"
-        />
+      <div className="space-y-4" role="status" aria-live="polite">
+        <div className="flex items-center gap-3 px-4 py-3 rounded border border-success bg-success/10 text-success">
+          <svg aria-hidden="true" className="w-5 h-5 shrink-0" viewBox="0 0 20 20" fill="currentColor">
+            <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+          </svg>
+          <span className="text-sm font-medium">Inscrição realizada com sucesso!</span>
+        </div>
         <p className="text-sm text-text-secondary">
           Sua inscrição foi registrada. Você receberá um email de confirmação.
         </p>
@@ -51,15 +63,14 @@ export function InscricaoPage() {
         <TabView
           activeIndex={activeTab}
           onTabChange={(e) => setActiveTab(e.index)}
-          aria-label="Etapas da inscrição"
         >
-          <TabPanel header="Dados Pessoais">
+          <TabPanel header="Dados Pessoais" pt={TAB_PT}>
             <DadosPessoaisTab form={form} />
           </TabPanel>
-          <TabPanel header="Modalidade">
+          <TabPanel header="Modalidade" pt={TAB_PT}>
             <ModalidadeTab form={form} />
           </TabPanel>
-          <TabPanel header="Revisão">
+          <TabPanel header="Revisão" pt={TAB_PT}>
             <RevisaoTab form={form} />
           </TabPanel>
         </TabView>
@@ -72,8 +83,7 @@ export function InscricaoPage() {
                 type="button"
                 label="Voltar"
                 onClick={voltarTab}
-                className="!bg-transparent !text-primary !border-2 !border-primary hover:!bg-surface-alt"
-                aria-label="Voltar para etapa anterior"
+                className="govbr-btn-secondary"
               />
             )}
           </div>
@@ -83,7 +93,6 @@ export function InscricaoPage() {
                 type="button"
                 label="Próximo"
                 onClick={avancarTab}
-                aria-label="Avançar para próxima etapa"
               />
             )}
             {activeTab === 2 && (
@@ -91,7 +100,6 @@ export function InscricaoPage() {
                 type="button"
                 label="Confirmar inscrição"
                 onClick={abrirConfirmacao}
-                aria-label="Confirmar inscrição"
               />
             )}
           </div>

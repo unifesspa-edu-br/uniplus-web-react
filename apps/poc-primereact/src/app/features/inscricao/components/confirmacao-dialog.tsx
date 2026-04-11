@@ -29,13 +29,11 @@ export function ConfirmacaoDialog({
       <Button
         label="Cancelar"
         onClick={onCancel}
-        className="!bg-transparent !text-primary !border-2 !border-primary hover:!bg-surface-alt"
-        aria-label="Cancelar inscrição"
+        className="govbr-btn-secondary"
       />
       <Button
         label="Confirmar inscrição"
         onClick={onConfirm}
-        aria-label="Confirmar inscrição"
       />
     </div>
   );

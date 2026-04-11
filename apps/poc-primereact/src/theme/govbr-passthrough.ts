@@ -109,19 +109,16 @@ export const govbrPassThrough: PrimeReactPTOptions = {
     },
     nav: {
       className:
-        'flex list-none m-0 p-0 border-b border-border',
+        'flex list-none m-0 p-0 border-b-2 border-border',
     },
-    tab: {
-      header: {
-        className:
-          'px-4 py-3 cursor-pointer text-[length:var(--font-size-scale-up-02)] font-medium transition-colors border-b-4 border-transparent text-text-secondary hover:text-primary data-[p-highlight=true]:text-primary data-[p-highlight=true]:border-primary focus-govbr -mb-px',
-      },
-      headerAction: {
-        className: 'flex items-center gap-2 no-underline text-inherit',
-      },
-      content: {
-        className: 'py-4',
-      },
+    inkbar: {
+      className: 'hidden',
+    },
+    navcontent: {
+      className: '',
+    },
+    navcontainer: {
+      className: '',
     },
     panelContainer: {
       className: '',
