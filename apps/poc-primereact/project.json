@@ -1,0 +1,9 @@
+{
+  "name": "poc-primereact",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/poc-primereact/src",
+  "projectType": "application",
+  "tags": ["scope:poc-primereact"],
+  "// targets": "to see all targets run: nx show project poc-primereact --web",
+  "targets": {}
+}

@@ -41,3 +41,8 @@ coverage/
 
 # Angular (not used, but just in case)
 .angular/
+
+.nx/polygraph
+.claude/worktrees
+vite.config.*.timestamp*
+vitest.config.*.timestamp*
