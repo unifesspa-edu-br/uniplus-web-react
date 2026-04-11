@@ -1,24 +1,28 @@
-import { render } from '@testing-library/react';
-import { BrowserRouter } from 'react-router-dom';
+import { render, screen } from '@testing-library/react';
+import { App } from './app';
+import { Providers } from './providers';
 
-import App from './app';
+function renderApp() {
+  return render(
+    <Providers>
+      <App />
+    </Providers>,
+  );
+}
 
 describe('App', () => {
-  it('should render successfully', () => {
-    const { baseElement } = render(
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>,
-    );
-    expect(baseElement).toBeTruthy();
+  it('deve renderizar o header Gov.br', () => {
+    renderApp();
+    expect(screen.getByRole('banner')).toBeTruthy();
   });
 
-  it('should have a greeting as the title', () => {
-    const { getAllByText } = render(
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>,
-    );
-    expect(getAllByText(new RegExp('Welcome poc-primereact', 'gi')).length > 0).toBeTruthy();
+  it('deve renderizar o título do sistema', () => {
+    renderApp();
+    expect(screen.getByText(/Sistema Unificado CEPS/i)).toBeTruthy();
+  });
+
+  it('deve renderizar o formulário de inscrição', () => {
+    renderApp();
+    expect(screen.getByText(/Inscrição — Processo Seletivo/i)).toBeTruthy();
   });
 });
