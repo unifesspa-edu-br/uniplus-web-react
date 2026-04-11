@@ -28,13 +28,13 @@ export const govbrPassThrough: PrimeReactPTOptions = {
   dropdown: {
     root: {
       className:
-        'w-full border border-gray-20 rounded-[4px] bg-surface transition-colors focus-within:border-primary focus-within:outline-none',
+        'inline-flex items-center relative w-full border border-gray-20 rounded-[4px] bg-surface cursor-pointer transition-colors focus-within:border-primary focus-within:outline-none',
     },
     input: {
-      className: 'px-[12px] py-[8px] text-[14px] text-gray-80 w-full',
+      className: 'flex-1 px-[12px] py-[8px] text-left truncate text-[14px] text-gray-80 data-[p-placeholder=true]:text-gray-40',
     },
     trigger: {
-      className: 'flex items-center justify-center w-10 text-gray-60',
+      className: 'flex items-center justify-center px-2 text-gray-60',
     },
     panel: {
       className: 'bg-surface border border-gray-20 rounded-[4px] shadow-md mt-1 z-50',
@@ -53,14 +53,18 @@ export const govbrPassThrough: PrimeReactPTOptions = {
 
   radiobutton: {
     root: {
-      className: 'inline-flex items-center cursor-pointer',
+      className: 'inline-flex items-center gap-[8px] cursor-pointer',
     },
     input: {
+      className: 'sr-only',
+    },
+    box: {
       className:
-        'w-5 h-5 border-2 border-gray-20 rounded-full appearance-none cursor-pointer transition-colors checked:bg-primary checked:border-primary focus-govbr',
+        'govbr-radio-box flex items-center justify-center w-5 h-5 rounded-full border-2 border-gray-20 bg-white transition-colors',
     },
     icon: {
-      className: 'hidden',
+      className:
+        'govbr-radio-icon w-2.5 h-2.5 rounded-full bg-transparent transition-colors',
     },
   },
 

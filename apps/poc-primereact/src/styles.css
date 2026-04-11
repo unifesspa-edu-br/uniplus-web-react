@@ -11,26 +11,6 @@
 
 /* Componentes Gov.br DS — evita !important do Tailwind */
 @layer components {
-  /* Botão secundário — outline cinza */
-  .govbr-btn-secondary {
-    background-color: transparent;
-    color: var(--color-gray-60);
-    border: 1px solid var(--color-gray-20);
-  }
-  .govbr-btn-secondary:hover {
-    background-color: var(--color-gray-2);
-  }
-
-  /* Botão confirmar — verde success */
-  .govbr-btn-confirm {
-    background-color: var(--color-success);
-    color: white;
-    border: none;
-  }
-  .govbr-btn-confirm:hover {
-    filter: brightness(0.9);
-  }
-
   /* Tabs Gov.br DS */
   .govbr-tab-header {
     cursor: pointer;
@@ -61,6 +41,34 @@
     font-weight: var(--font-weight-semi-bold);
   }
 
+  /* Radio Gov.br DS — centro preenchido quando selecionado */
+  [data-pc-name="radiobutton"][data-p-checked="true"] .govbr-radio-box {
+    border-color: var(--color-primary);
+  }
+  [data-pc-name="radiobutton"][data-p-checked="true"] .govbr-radio-icon {
+    background-color: var(--color-primary);
+  }
+
+  /* Botão — overrides para variantes secundário/confirmar
+     O PT global aplica bg-primary, precisamos sobrescrever */
+  .govbr-btn-secondary {
+    background-color: transparent !important;
+    color: var(--color-gray-60) !important;
+    border: 1px solid var(--color-gray-20) !important;
+  }
+  .govbr-btn-secondary:hover {
+    background-color: var(--color-gray-2) !important;
+  }
+
+  .govbr-btn-confirm {
+    background-color: var(--color-success) !important;
+    color: white !important;
+    border: none !important;
+  }
+  .govbr-btn-confirm:hover {
+    filter: brightness(0.9);
+  }
+
   /* Mensagens Gov.br DS */
   .govbr-message-success {
     border-left: 4px solid var(--color-success);
@@ -70,6 +78,14 @@
     border-left: 4px solid var(--color-danger);
     background-color: var(--color-danger-light);
   }
+}
+
+/* Radio Gov.br DS — fora do @layer para vencer inline Tailwind utilities */
+[data-pc-name="radiobutton"][data-p-checked="true"] .govbr-radio-box {
+  border-color: var(--color-primary) !important;
+}
+[data-pc-name="radiobutton"][data-p-checked="true"] .govbr-radio-icon {
+  background-color: var(--color-primary) !important;
 }
 
 /* Reset base para PrimeReact unstyled */
