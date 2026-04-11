@@ -1,6 +1,7 @@
 import { InputText } from 'primereact/inputtext';
+import { Dropdown } from 'primereact/dropdown';
 import { type UseFormReturn } from 'react-hook-form';
-import { type InscricaoFormData } from '../inscricao-schema';
+import { type InscricaoFormData, CURSOS, CIDADES } from '../inscricao-schema';
 
 interface DadosPessoaisTabProps {
   readonly form: UseFormReturn<InscricaoFormData>;
@@ -19,39 +20,13 @@ export function DadosPessoaisTab({ form }: DadosPessoaisTabProps) {
   const {
     register,
     setValue,
+    watch,
     formState: { errors },
   } = form;
 
   return (
-    <div className="space-y-4" role="tabpanel" aria-label="Dados Pessoais">
-      <h2 className="text-xl font-semibold text-text-primary">Dados Pessoais</h2>
-
-      {/* CPF */}
-      <div className="flex flex-col gap-1">
-        <label htmlFor="cpf" className="text-sm font-semibold text-text-primary">
-          CPF <span className="text-danger">*</span>
-        </label>
-        <InputText
-          id="cpf"
-          {...register('cpf')}
-          onChange={(e) => {
-            const formatted = formatCpfInput(e.target.value);
-            setValue('cpf', formatted, { shouldValidate: false });
-          }}
-          placeholder="000.000.000-00"
-          aria-invalid={!!errors.cpf}
-          aria-describedby={errors.cpf ? 'cpf-error' : undefined}
-          aria-required="true"
-          maxLength={14}
-        />
-        {errors.cpf && (
-          <span id="cpf-error" role="alert" className="text-sm text-danger">
-            {errors.cpf.message}
-          </span>
-        )}
-      </div>
-
-      {/* Nome completo */}
+    <div className="space-y-6" role="tabpanel" aria-label="Dados Pessoais">
+      {/* Nome completo — full width */}
       <div className="flex flex-col gap-1">
         <label htmlFor="nomeCompleto" className="text-sm font-semibold text-text-primary">
           Nome completo <span className="text-danger">*</span>
@@ -71,45 +46,96 @@ export function DadosPessoaisTab({ form }: DadosPessoaisTabProps) {
         )}
       </div>
 
-      {/* Email */}
-      <div className="flex flex-col gap-1">
-        <label htmlFor="email" className="text-sm font-semibold text-text-primary">
-          Email <span className="text-danger">*</span>
-        </label>
-        <InputText
-          id="email"
-          type="email"
-          {...register('email')}
-          placeholder="seu.email@exemplo.com"
-          aria-invalid={!!errors.email}
-          aria-describedby={errors.email ? 'email-error' : undefined}
-          aria-required="true"
-        />
-        {errors.email && (
-          <span id="email-error" role="alert" className="text-sm text-danger">
-            {errors.email.message}
-          </span>
-        )}
+      {/* CPF + E-mail — grid 2 colunas */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="flex flex-col gap-1">
+          <label htmlFor="cpf" className="text-sm font-semibold text-text-primary">
+            CPF <span className="text-danger">*</span>
+          </label>
+          <InputText
+            id="cpf"
+            {...register('cpf')}
+            onChange={(e) => {
+              const formatted = formatCpfInput(e.target.value);
+              setValue('cpf', formatted, { shouldValidate: false });
+            }}
+            placeholder="000.000.000-00"
+            aria-invalid={!!errors.cpf}
+            aria-describedby={errors.cpf ? 'cpf-error' : undefined}
+            aria-required="true"
+            maxLength={14}
+          />
+          {errors.cpf && (
+            <span id="cpf-error" role="alert" className="text-sm text-danger">
+              {errors.cpf.message}
+            </span>
+          )}
+        </div>
+
+        <div className="flex flex-col gap-1">
+          <label htmlFor="email" className="text-sm font-semibold text-text-primary">
+            E-mail <span className="text-danger">*</span>
+          </label>
+          <InputText
+            id="email"
+            type="email"
+            {...register('email')}
+            placeholder="seu.email@exemplo.com"
+            aria-invalid={!!errors.email}
+            aria-describedby={errors.email ? 'email-error' : undefined}
+            aria-required="true"
+          />
+          {errors.email && (
+            <span id="email-error" role="alert" className="text-sm text-danger">
+              {errors.email.message}
+            </span>
+          )}
+        </div>
       </div>
 
-      {/* Data de nascimento */}
-      <div className="flex flex-col gap-1">
-        <label htmlFor="dataNascimento" className="text-sm font-semibold text-text-primary">
-          Data de nascimento <span className="text-danger">*</span>
-        </label>
-        <InputText
-          id="dataNascimento"
-          type="date"
-          {...register('dataNascimento')}
-          aria-invalid={!!errors.dataNascimento}
-          aria-describedby={errors.dataNascimento ? 'data-error' : undefined}
-          aria-required="true"
-        />
-        {errors.dataNascimento && (
-          <span id="data-error" role="alert" className="text-sm text-danger">
-            {errors.dataNascimento.message}
-          </span>
-        )}
+      {/* Curso pretendido + Cidade — grid 2 colunas */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="flex flex-col gap-1">
+          <label htmlFor="cursoPretendido" className="text-sm font-semibold text-text-primary">
+            Curso pretendido <span className="text-danger">*</span>
+          </label>
+          <Dropdown
+            inputId="cursoPretendido"
+            value={watch('cursoPretendido') || null}
+            options={CURSOS.map((c) => ({ label: c.label, value: c.value }))}
+            onChange={(e) => setValue('cursoPretendido', e.value ?? '', { shouldValidate: true })}
+            placeholder="Selecione um curso"
+            aria-invalid={!!errors.cursoPretendido}
+            aria-describedby={errors.cursoPretendido ? 'curso-error' : undefined}
+            aria-label="Curso pretendido"
+          />
+          {errors.cursoPretendido && (
+            <span id="curso-error" role="alert" className="text-sm text-danger">
+              {errors.cursoPretendido.message}
+            </span>
+          )}
+        </div>
+
+        <div className="flex flex-col gap-1">
+          <label htmlFor="cidade" className="text-sm font-semibold text-text-primary">
+            Cidade <span className="text-danger">*</span>
+          </label>
+          <Dropdown
+            inputId="cidade"
+            value={watch('cidade') || null}
+            options={CIDADES.map((c) => ({ label: c.label, value: c.value }))}
+            onChange={(e) => setValue('cidade', e.value ?? '', { shouldValidate: true })}
+            placeholder="Selecione uma cidade"
+            aria-invalid={!!errors.cidade}
+            aria-describedby={errors.cidade ? 'cidade-error' : undefined}
+            aria-label="Cidade"
+          />
+          {errors.cidade && (
+            <span id="cidade-error" role="alert" className="text-sm text-danger">
+              {errors.cidade.message}
+            </span>
+          )}
+        </div>
       </div>
     </div>
   );

@@ -4,23 +4,28 @@ const SCREENSHOTS_DIR = 'apps/poc-primereact-e2e/screenshots';
 
 /** Helper: preencher dados pessoais e avançar */
 async function preencherTab1EAvancar(page: Page) {
+  await page.getByLabel('Nome completo').fill('Maria da Silva');
   await page.getByLabel('CPF').fill('52998224725');
-  await page.getByLabel('Nome completo').fill('Maria da Silva Santos');
-  await page.getByLabel('Email').fill('maria.silva@email.com');
-  await page.getByLabel('Data de nascimento').fill('1990-05-15');
+  await page.getByLabel('E-mail').fill('maria@email.com');
+  // Abrir dropdown Curso
+  await page.locator('[data-pc-name="dropdown"]').first().click();
+  await page.waitForTimeout(200);
+  await page.locator('[data-pc-section="item"]').first().click();
+  await page.waitForTimeout(200);
+  // Abrir dropdown Cidade
+  await page.locator('[data-pc-name="dropdown"]').nth(1).click();
+  await page.waitForTimeout(200);
+  await page.locator('[data-pc-section="item"]').first().click();
+  await page.waitForTimeout(200);
+  // Avançar
   await page.getByRole('button', { name: /Próximo/i }).click();
   await page.waitForTimeout(300);
 }
 
-/** Helper: selecionar modalidade e curso */
+/** Helper: selecionar modalidade e opção de curso */
 async function preencherTab2EAvancar(page: Page) {
-  await page.getByLabel('Ampla Concorrência (AC)').click();
-  // PrimeReact Dropdown: clicar no container (não no input readonly)
-  await page.locator('[data-pc-name="dropdown"]').first().click();
-  await page.waitForTimeout(300);
-  // Selecionar primeiro item da lista
-  await page.locator('[data-pc-section="item"]').first().click();
-  await page.waitForTimeout(200);
+  await page.getByLabel('Ampla Concorrência').click();
+  await page.getByLabel('1ª Opção').click();
   await page.getByRole('button', { name: /Próximo/i }).click();
   await page.waitForTimeout(300);
 }
@@ -53,38 +58,45 @@ test.describe('Auditoria visual Gov.br DS — Screenshots de navegação', () =>
       fullPage: true,
     });
 
+    // Tab — Nome completo
+    await page.keyboard.press('Tab');
+    await page.screenshot({
+      path: `${SCREENSHOTS_DIR}/02-tab-03-nome-focus.png`,
+      fullPage: true,
+    });
+
     // Tab — CPF
     await page.keyboard.press('Tab');
     await page.screenshot({
-      path: `${SCREENSHOTS_DIR}/02-tab-03-cpf-focus.png`,
+      path: `${SCREENSHOTS_DIR}/02-tab-04-cpf-focus.png`,
       fullPage: true,
     });
 
-    // Tab — Nome
-    await page.keyboard.press('Tab');
-    await page.screenshot({
-      path: `${SCREENSHOTS_DIR}/02-tab-04-nome-focus.png`,
-      fullPage: true,
-    });
-
-    // Tab — Email
+    // Tab — E-mail
     await page.keyboard.press('Tab');
     await page.screenshot({
       path: `${SCREENSHOTS_DIR}/02-tab-05-email-focus.png`,
       fullPage: true,
     });
 
-    // Tab — Data de nascimento
+    // Tab — Dropdown Curso pretendido
     await page.keyboard.press('Tab');
     await page.screenshot({
-      path: `${SCREENSHOTS_DIR}/02-tab-06-data-focus.png`,
+      path: `${SCREENSHOTS_DIR}/02-tab-06-curso-focus.png`,
+      fullPage: true,
+    });
+
+    // Tab — Dropdown Cidade
+    await page.keyboard.press('Tab');
+    await page.screenshot({
+      path: `${SCREENSHOTS_DIR}/02-tab-07-cidade-focus.png`,
       fullPage: true,
     });
 
     // Tab — Botão Próximo
     await page.keyboard.press('Tab');
     await page.screenshot({
-      path: `${SCREENSHOTS_DIR}/02-tab-07-botao-proximo-focus.png`,
+      path: `${SCREENSHOTS_DIR}/02-tab-08-botao-proximo-focus.png`,
       fullPage: true,
     });
   });
@@ -117,21 +129,30 @@ test.describe('Auditoria visual Gov.br DS — Screenshots de navegação', () =>
 
     await page.keyboard.press('Shift+Tab');
     await page.screenshot({
-      path: `${SCREENSHOTS_DIR}/03-shift-tab-05-cpf-focus.png`,
+      path: `${SCREENSHOTS_DIR}/03-shift-tab-05-campo-anterior.png`,
       fullPage: true,
     });
   });
 
   test('04 — Tab 1: Dados pessoais preenchidos', async ({ page }) => {
-    await page.getByLabel('CPF').fill('52998224725');
+    await page.getByLabel('Nome completo').fill('Maria da Silva');
     await page.screenshot({
-      path: `${SCREENSHOTS_DIR}/04-cpf-preenchido.png`,
+      path: `${SCREENSHOTS_DIR}/04-nome-preenchido.png`,
       fullPage: true,
     });
 
-    await page.getByLabel('Nome completo').fill('Maria da Silva Santos');
-    await page.getByLabel('Email').fill('maria.silva@email.com');
-    await page.getByLabel('Data de nascimento').fill('1990-05-15');
+    await page.getByLabel('CPF').fill('52998224725');
+    await page.getByLabel('E-mail').fill('maria@email.com');
+    // Abrir dropdown Curso
+    await page.locator('[data-pc-name="dropdown"]').first().click();
+    await page.waitForTimeout(200);
+    await page.locator('[data-pc-section="item"]').first().click();
+    await page.waitForTimeout(200);
+    // Abrir dropdown Cidade
+    await page.locator('[data-pc-name="dropdown"]').nth(1).click();
+    await page.waitForTimeout(200);
+    await page.locator('[data-pc-section="item"]').first().click();
+    await page.waitForTimeout(200);
     await page.screenshot({
       path: `${SCREENSHOTS_DIR}/04-dados-pessoais-preenchidos.png`,
       fullPage: true,
@@ -139,10 +160,9 @@ test.describe('Auditoria visual Gov.br DS — Screenshots de navegação', () =>
   });
 
   test('05 — Validação: campos com erro', async ({ page }) => {
-    await page.getByLabel('CPF').click();
     await page.getByLabel('Nome completo').click();
-    await page.getByLabel('Email').click();
-    await page.getByLabel('Data de nascimento').click();
+    await page.getByLabel('CPF').click();
+    await page.getByLabel('E-mail').click();
     await page.click('h1');
     await page.waitForTimeout(500);
     await page.screenshot({
@@ -151,41 +171,31 @@ test.describe('Auditoria visual Gov.br DS — Screenshots de navegação', () =>
     });
   });
 
-  test('06 — Avançar para Tab 2: Modalidade', async ({ page }) => {
+  test('06 — Avançar para Tab 2: Documentos', async ({ page }) => {
     await preencherTab1EAvancar(page);
     await page.screenshot({
-      path: `${SCREENSHOTS_DIR}/06-tab-modalidade.png`,
+      path: `${SCREENSHOTS_DIR}/06-tab-documentos.png`,
       fullPage: true,
     });
   });
 
-  test('07 — Tab 2: Selecionar modalidade e curso', async ({ page }) => {
+  test('07 — Tab 2: Selecionar modalidade e opção de curso', async ({ page }) => {
     await preencherTab1EAvancar(page);
 
-    await page.getByLabel('Ampla Concorrência (AC)').click();
+    await page.getByLabel('Ampla Concorrência').click();
     await page.screenshot({
       path: `${SCREENSHOTS_DIR}/07-modalidade-selecionada.png`,
       fullPage: true,
     });
 
-    // Abrir dropdown do curso
-    await page.locator('[data-pc-name="dropdown"]').first().click();
-    await page.waitForTimeout(300);
+    await page.getByLabel('1ª Opção').click();
     await page.screenshot({
-      path: `${SCREENSHOTS_DIR}/07-dropdown-aberto.png`,
-      fullPage: true,
-    });
-
-    // Selecionar curso
-    await page.locator('[data-pc-section="item"]').first().click();
-    await page.waitForTimeout(200);
-    await page.screenshot({
-      path: `${SCREENSHOTS_DIR}/07-curso-selecionado.png`,
+      path: `${SCREENSHOTS_DIR}/07-opcao-curso-selecionada.png`,
       fullPage: true,
     });
   });
 
-  test('08 — Tab 2: Tab key nos radio buttons e dropdown', async ({ page }) => {
+  test('08 — Tab 2: Tab key nos radio buttons', async ({ page }) => {
     await preencherTab1EAvancar(page);
 
     await page.keyboard.press('Tab');
@@ -214,7 +224,7 @@ test.describe('Auditoria visual Gov.br DS — Screenshots de navegação', () =>
     await preencherTab1EAvancar(page);
     await preencherTab2EAvancar(page);
 
-    await page.getByRole('button', { name: /Confirmar inscrição/i }).click();
+    await page.getByRole('button', { name: /Enviar Inscrição/i }).click();
     await page.waitForTimeout(300);
     await page.screenshot({
       path: `${SCREENSHOTS_DIR}/10-dialog-confirmacao.png`,
@@ -226,12 +236,11 @@ test.describe('Auditoria visual Gov.br DS — Screenshots de navegação', () =>
     await preencherTab1EAvancar(page);
     await preencherTab2EAvancar(page);
 
-    await page.getByRole('button', { name: /Confirmar inscrição/i }).click();
+    await page.getByRole('button', { name: /Enviar Inscrição/i }).click();
     await page.waitForTimeout(300);
 
-    // Confirmar no dialog — há dois botões "Confirmar inscrição" na página
-    const confirmarBtn = page.getByRole('button', { name: /Confirmar inscrição/i }).last();
-    await confirmarBtn.click();
+    // Confirmar no dialog
+    await page.getByRole('button', { name: /Confirmar$/i }).click();
     await page.waitForTimeout(300);
     await page.screenshot({
       path: `${SCREENSHOTS_DIR}/11-sucesso.png`,

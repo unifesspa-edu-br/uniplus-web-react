@@ -20,6 +20,15 @@
     background-color: var(--color-surface-alt);
   }
 
+  .govbr-btn-confirm {
+    background-color: var(--color-success);
+    color: white;
+    border: none;
+  }
+  .govbr-btn-confirm:hover {
+    background-color: #116b1a;
+  }
+
   /* Tabs Gov.br DS */
   .govbr-tab-header {
     cursor: pointer;

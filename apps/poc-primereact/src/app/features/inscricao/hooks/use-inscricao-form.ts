@@ -1,7 +1,12 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
-import { inscricaoSchema, dadosPessoaisSchema, modalidadeSchema, type InscricaoFormData } from '../inscricao-schema';
+import {
+  inscricaoSchema,
+  dadosPessoaisSchema,
+  documentosSchema,
+  type InscricaoFormData,
+} from '../inscricao-schema';
 
 export function useInscricaoForm() {
   const [activeTab, setActiveTab] = useState(0);
@@ -12,13 +17,13 @@ export function useInscricaoForm() {
     resolver: zodResolver(inscricaoSchema),
     mode: 'onBlur',
     defaultValues: {
-      cpf: '',
       nomeCompleto: '',
+      cpf: '',
       email: '',
-      dataNascimento: '',
+      cursoPretendido: '',
+      cidade: '',
       modalidade: '',
-      opcaoCurso1: '',
-      opcaoCurso2: '',
+      opcaoCurso: '',
     },
   });
 
@@ -26,18 +31,17 @@ export function useInscricaoForm() {
     let isValid = false;
 
     if (activeTab === 0) {
-      isValid = await form.trigger(['cpf', 'nomeCompleto', 'email', 'dataNascimento']);
-      // Validate against dadosPessoaisSchema
+      isValid = await form.trigger(['nomeCompleto', 'cpf', 'email', 'cursoPretendido', 'cidade']);
       if (isValid) {
         const values = form.getValues();
         const result = dadosPessoaisSchema.safeParse(values);
         isValid = result.success;
       }
     } else if (activeTab === 1) {
-      isValid = await form.trigger(['modalidade', 'opcaoCurso1']);
+      isValid = await form.trigger(['modalidade', 'opcaoCurso']);
       if (isValid) {
         const values = form.getValues();
-        const result = modalidadeSchema.safeParse(values);
+        const result = documentosSchema.safeParse(values);
         isValid = result.success;
       }
     }

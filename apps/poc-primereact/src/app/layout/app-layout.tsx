@@ -13,7 +13,7 @@ export function AppLayout({ children }: AppLayoutProps) {
       <main
         id="conteudo-principal"
         role="main"
-        className="flex-1 max-w-6xl w-full mx-auto px-4 py-6"
+        className="flex-1 max-w-7xl w-full mx-auto px-6 py-8"
       >
         {children}
       </main>

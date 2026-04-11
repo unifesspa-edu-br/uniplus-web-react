@@ -1,8 +1,13 @@
 import { DataTable } from 'primereact/datatable';
 import { Column } from 'primereact/column';
 import { type UseFormReturn } from 'react-hook-form';
-import { type InscricaoFormData, MODALIDADES, CURSOS } from '../inscricao-schema';
-import { maskCpf } from '@uniplus-react/shared-govbr';
+import {
+  type InscricaoFormData,
+  MODALIDADES,
+  CURSOS,
+  CIDADES,
+  OPCOES_CURSO,
+} from '../inscricao-schema';
 
 interface RevisaoTabProps {
   readonly form: UseFormReturn<InscricaoFormData>;
@@ -11,38 +16,52 @@ interface RevisaoTabProps {
 export function RevisaoTab({ form }: RevisaoTabProps) {
   const values = form.getValues();
 
+  const cursoLabel =
+    CURSOS.find((c) => c.value === values.cursoPretendido)?.label ?? '—';
+  const cidadeLabel =
+    CIDADES.find((c) => c.value === values.cidade)?.label ?? '—';
   const modalidadeLabel =
-    MODALIDADES.find((m) => m.value === values.modalidade)?.label ?? values.modalidade;
-  const curso1Label =
-    CURSOS.find((c) => c.value === values.opcaoCurso1)?.label ?? values.opcaoCurso1;
-  const curso2Label = values.opcaoCurso2
-    ? (CURSOS.find((c) => c.value === values.opcaoCurso2)?.label ?? values.opcaoCurso2)
-    : '—';
+    MODALIDADES.find((m) => m.value === values.modalidade)?.label ?? '—';
+  const opcaoCursoLabel =
+    OPCOES_CURSO.find((o) => o.value === values.opcaoCurso)?.label ?? '—';
 
   const dadosRevisao = [
-    { campo: 'CPF', valor: maskCpf(values.cpf) },
-    { campo: 'Nome completo', valor: values.nomeCompleto },
-    { campo: 'Email', valor: values.email },
-    { campo: 'Data de nascimento', valor: values.dataNascimento },
-    { campo: 'Modalidade', valor: modalidadeLabel },
-    { campo: '1ª opção de curso', valor: curso1Label },
-    { campo: '2ª opção de curso', valor: curso2Label },
+    { campo: 'Nome completo', valor: values.nomeCompleto || '—' },
+    { campo: 'CPF', valor: values.cpf || '—' },
+    { campo: 'E-mail', valor: values.email || '—' },
+    { campo: 'Curso', valor: cursoLabel },
+    { campo: 'Cidade', valor: cidadeLabel },
+    { campo: 'Modalidade de concorrência', valor: modalidadeLabel },
+    { campo: 'Opção de curso', valor: opcaoCursoLabel },
   ];
 
   return (
     <div className="space-y-4" role="tabpanel" aria-label="Revisão">
-      <h2 className="text-xl font-semibold text-text-primary">Revisão dos Dados</h2>
+      <h2 className="text-xl font-bold text-text-primary">Revisão da Inscrição</h2>
       <p className="text-sm text-text-secondary">
-        Confira os dados da inscrição antes de confirmar.
+        Confira os dados preenchidos antes de enviar sua inscrição.
       </p>
 
       <DataTable
         value={dadosRevisao}
         aria-label="Dados da inscrição para revisão"
         showGridlines
+        pt={{
+          thead: { className: 'bg-primary' },
+          headerCell: {
+            className:
+              'px-4 py-3 text-left text-sm font-semibold text-white bg-primary border-b-0',
+          },
+          bodyRow: {
+            className: 'border-b border-border odd:bg-surface even:bg-surface-alt hover:bg-surface-alt transition-colors',
+          },
+          bodyCell: {
+            className: 'px-4 py-3 text-sm text-text-primary',
+          },
+        }}
       >
         <Column field="campo" header="Campo" />
-        <Column field="valor" header="Valor" />
+        <Column field="valor" header="Valor informado" />
       </DataTable>
     </div>
   );
